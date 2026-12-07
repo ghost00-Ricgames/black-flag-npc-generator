@@ -1,8 +1,12 @@
-# Black Flag NPC Generator — v0.2.2 Public Beta
+# Black Flag NPC Generator — v0.2.3 Public Beta
 
 A GM-only NPC workshop for Foundry VTT 14 and the **Black Flag Roleplaying / Tales of the Valiant** system.
 
 Generate NPCs with selectable fields, individual rerolls and locks, optional quest-giver and antagonist branches, and editable biographies. Save as an NPC Actor (including `system.biography.value`) or Journal. The optional ChatGPT **copy/paste prompt** works through the ChatGPT website, with no API account or API key.
+
+## Foundry 14.371 compatibility
+
+This beta has been audited against the official Foundry VTT **14.371** release notes and Black Flag **3.0.079**. No relevant breaking API usage was found. Explicit fresh IDs are requested when creating new Actors or Journals, the recorded module version now matches the release, and regression checks cover manifest/version alignment and duplicate-ID safety. Automated tests pass; live world testing remains recommended. See [COMPATIBILITY.md](COMPATIBILITY.md) in the source repository.
 
 ## Install
 

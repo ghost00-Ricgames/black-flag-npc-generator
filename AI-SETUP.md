@@ -1,4 +1,4 @@
-# ChatGPT NPC Background Prompts (v0.2.2)
+# ChatGPT NPC Background Prompts (v0.2.3)
 
 The NPC generator works fully without ChatGPT. Background prompt assistance is **Off** by default.
 
@@ -26,7 +26,7 @@ If copying fails due to browser permissions, expand **View generated prompt / co
 
 ## Upgrading from v0.2.0
 
-The only AI selections in v0.2.2 are **Off** and **ChatGPT Prompt**. Previously saved `ChatGPT plan` or `OpenAI API` selections are automatically changed to **ChatGPT Prompt** after a GM loads the world. No bridge, companion service, API token, or separate setup is needed. Already-created Actors and their biographies are not changed.
+The only AI selections in v0.2.3 are **Off** and **ChatGPT Prompt**. Previously saved `ChatGPT plan` or `OpenAI API` selections are automatically changed to **ChatGPT Prompt** after a GM loads the world. No bridge, companion service, API token, or separate setup is needed. Already-created Actors and their biographies are not changed.
 
 ## Privacy and safety
 
