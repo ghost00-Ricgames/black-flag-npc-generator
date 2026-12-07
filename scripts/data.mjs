@@ -4,7 +4,7 @@
  * The GM may load a local, privately prepared table pack through the UI.
  */
 export const MODULE_ID = 'black-flag-npc-generator';
-export const VERSION = '0.2.1';
+export const VERSION = '0.2.3';
 
 export const TABLE_META = Object.freeze({
   ally: {label:'Ally concept', die:20, group:'roles'},
