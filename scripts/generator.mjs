@@ -314,7 +314,7 @@ export class NpcGeneratorApp extends foundry.applications.api.ApplicationV2 {
     const flags={[MODULE_ID]:{generated:record,createdAt:new Date().toISOString()}};
     try {
       if(kind==='journal') {
-        const journal=await JournalEntry.create({name,flags,pages:[{name:'NPC Profile',type:'text',text:{content:this.#toHtml(record),format:1}}]});
+        const journal=await JournalEntry.create({name,flags,pages:[{name:'NPC Profile',type:'text',text:{content:this.#toHtml(record),format:1}}]}, {keepId:false});
         ui.notifications.info(`Saved NPC journal: ${name}`);
         journal?.sheet?.render(true);
       }else{
@@ -328,7 +328,9 @@ export class NpcGeneratorApp extends foundry.applications.api.ApplicationV2 {
         if(data.prototypeToken) data.prototypeToken.name=name;
         data.flags={...(data.flags||{}),...flags};
         addNpcBiography(data,this.#toHtml(record));
-        const actor=await Actor.create(data);
+        // Foundry 14.371 disallows creating a duplicate document ID with keepId:true.
+        // Always request fresh world IDs, including when a source NPC supplies statistics.
+        const actor=await Actor.create(data,{keepId:false});
         if(!actor) throw new Error('Foundry did not create the NPC Actor.');
         ui.notifications.info(`Created NPC Actor: ${name}`);
         actor.sheet?.render(true);
