@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.2.3 — Foundry 14.371 compatibility maintenance
+
+- Audited official 14.371 breaking changes (duplicate document IDs, Setting key/scope reassignment, and player-authored script macros). No incompatibility found in the NPC Generator.
+- Explicitly use `{keepId:false}` when creating NPC Actors and JournalEntries, including when copying an NPC statistics template.
+- Synchronized the module manifest, package metadata, and generated NPC record version to 0.2.3 (previously the record still said 0.2.1).
+- Updated the manifest verified Foundry build to 14.371 and the minimum to 14.359, consistent with supported Black Flag v3.
+- Added 14.371 regression tests and compatibility documentation; preserved all generator options and prompt-only ChatGPT workflow.
+- Source audit and automated tests are not a substitute for in-Foundry live verification.
+
+
 ## 0.2.2 — Compact UI beta polish
 
 - Reduced the generator's initial window size from 830 × 820 to 790 × 690 pixels.
