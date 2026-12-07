@@ -1,32 +1,20 @@
-# Publishing the v0.2.2 Public Beta
+# Maintainer release process — v0.2.3 and later
 
-The `ghost00-Ricgames/black-flag-npc-generator` repository must exist before publishing. This project deliberately uses a pre-release: GitHub's `/releases/latest/` URL does **not** resolve to pre-releases. The install manifest is therefore hosted in the repository's **main** branch.
+The repository already exists at https://github.com/ghost00-Ricgames/black-flag-npc-generator and is public. For new updates, work on a named branch, test, open a PR, and merge to `main`. The module is distributed from GitHub Releases, not the Foundry package directory.
 
-## One-time GitHub setup
+## Before merging a release
 
-1. Go to <https://github.com/new> while signed into the `ghost00-Ricgames` account.
-2. Set **Repository name** to `black-flag-npc-generator`, select **Public**, and create it. An empty repository works best; do not add a README, license, or `.gitignore` in the web setup because this source contains them already.
-3. Push the files in this source ZIP (including dot-directories such as `.github`) to the new repository's `main` branch.
-4. In **Settings → Actions → General**, make sure GitHub Actions are allowed and that the workflow has permission to create release assets (the workflow requests `contents: write`). Organization policy may override these settings.
-5. Upload `module.json` **last** when creating files individually through the GitHub API. A push to `main` that includes `module.json` automatically runs `npm run check` and `npm test`, builds the installable ZIP, creates the matching `v0.2.2` tag, and publishes a **pre-release** with two assets (`module.json` and ZIP). A single initial Git commit containing all files also works.
-6. Verify that the **Package Foundry module** workflow succeeded, that the tagged release has two assets, and the manifest URL and ZIP URL both download. Test installation using the manifest URL in the release notes.
+1. Update `module.json` `version`, `compatibility.verified`, and `download` URL together with `package.json` and the `VERSION` constant in `scripts/data.mjs`.
+2. Update `CHANGELOG.md`, `BETA-RELEASE.md`, README, and compatibility notes as needed.
+3. Run `npm run check && npm test` with Node.js 22 or newer.
+4. Open a pull request against `main` and confirm the **Validate NPC Generator** workflow passes. Review the changes and merge.
+5. A change to `module.json` merged to `main` triggers **Package Foundry module**, which runs tests, packages the ZIP, tags the commit from the manifest version, and publishes a GitHub pre-release for any `0.x` version.
+6. Verify the workflow succeeded and the new tag has `black-flag-npc-generator.zip` and `module.json` assets. Test installation or update using the stable manifest URL below.
 
-## Typical command-line publication (from the extracted source directory)
+## Install / update manifest
 
-```bash
-git init
-git branch -M main
-git add .
-git commit -m "Release Black Flag NPC Generator public beta v0.2.2"
-git remote add origin https://github.com/ghost00-Ricgames/black-flag-npc-generator.git
-git push -u origin main
-# GitHub Actions creates the release tag and assets automatically.
-```
+`https://raw.githubusercontent.com/ghost00-Ricgames/black-flag-npc-generator/main/module.json`
 
-If a GitHub-connected assistant uploads the source files directly after the repository is created, it can commit the individual files via the GitHub connector and upload `module.json` last to trigger publishing. Do not publish before the source files and release workflow are present.
+GitHub's `/releases/latest/` does not resolve prereleases. Foundry should always use the **raw `main` manifest**, which points to the specifically versioned release ZIP. **Do not merge the version bump if the packaging workflow is not in place or permissions are insufficient.**
 
-## Update strategy
-
-For each subsequent version, update `module.json`, `package.json`, change the `download` URL to the **new tagged release**, and update docs; merge the version bump to `main` before the release workflow runs on the manifest change. This lets Foundry follow the stable **raw main-branch manifest URL** even when the latest release is a beta pre-release.
-
-When publishing the first stable major release (v1.0.0), review the GitHub workflow's beta notes and prerelease toggle. The current workflow marks `v0.*` releases as prereleases.
+When publishing the first stable `v1.0.0`, review the workflow's prerelease flag and beta notes.
