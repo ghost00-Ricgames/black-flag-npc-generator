@@ -2,7 +2,7 @@
   "id": "black-flag-npc-generator",
   "title": "Black Flag NPC Generator",
   "description": "GM-only NPC generator for Black Flag with rerolls, Journals, Actor Biographies, and optional ChatGPT prompt-based backgrounds.",
-  "version": "0.2.2",
+  "version": "0.2.3",
   "authors": [
     {
       "name": "ghost00-Ricgames",
@@ -10,8 +10,8 @@
     }
   ],
   "compatibility": {
-    "minimum": "14",
-    "verified": "14"
+    "minimum": "14.359",
+    "verified": "14.371"
   },
   "relationships": {
     "systems": [
@@ -32,7 +32,7 @@
   ],
   "url": "https://github.com/ghost00-Ricgames/black-flag-npc-generator",
   "manifest": "https://raw.githubusercontent.com/ghost00-Ricgames/black-flag-npc-generator/main/module.json",
-  "download": "https://github.com/ghost00-Ricgames/black-flag-npc-generator/releases/download/v0.2.2/black-flag-npc-generator.zip",
+  "download": "https://github.com/ghost00-Ricgames/black-flag-npc-generator/releases/download/v0.2.3/black-flag-npc-generator.zip",
   "license": "LICENSE",
   "readme": "README.md",
   "bugs": "https://github.com/ghost00-Ricgames/black-flag-npc-generator/issues"
