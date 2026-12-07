@@ -1,6 +1,6 @@
 # Black Flag NPC Generator
 
-**Public beta v0.2.2 — compact interface and prompt-only ChatGPT backgrounds.** A GM-only NPC generator for the **Black Flag Roleplaying** system (**Tales of the Valiant**) in **Foundry VTT v14**.
+**Public beta v0.2.3 — Foundry v14.371 compatibility update.** A GM-only NPC generator for the **Black Flag Roleplaying** system (**Tales of the Valiant**) in **Foundry VTT v14**.
 
 This module follows the *structure* of the NPC-generation workflow described in Chapter 6 of the *Tales of the Valiant Game Master's Guide*: three base roles (ally, antagonist, background), a **separately toggleable quest-giver role**, an **optional antagonist scheme**, a name table (d100), and seven descriptive categories (d20). It also supports recording starting attitude and faction status as optional GM notes.
 
@@ -15,15 +15,15 @@ This module follows the *structure* of the NPC-generation workflow described in 
 3. Open the **Actors** sidebar and click **NPC Generator**. If your directory layout does not show that button, open **Game Settings → Configure Settings → Module Settings → Open NPC Generator** instead.
 4. A GM can also run the console command `game.modules.get('black-flag-npc-generator').api.open()`.
 
-### GitHub manifest installation (recommended after the public release)
+### GitHub manifest installation (recommended)
 
-Paste the release manifest into Foundry's **Install Module → Manifest URL** field:
+Paste the main-branch manifest into Foundry's **Install Module → Manifest URL** field:
 
 `https://raw.githubusercontent.com/ghost00-Ricgames/black-flag-npc-generator/main/module.json`
 
-This manifest points to the public beta release asset and can receive updates when the repository's main-branch manifest version changes. The v0.2.2 beta is published as a GitHub **pre-release**, so it will not appear under GitHub's `/releases/latest/` endpoint.
+This manifest points to the public beta release asset and can receive updates when the repository's main-branch manifest version changes. Beta releases are published as GitHub **pre-releases**, so it will not appear under GitHub's `/releases/latest/` endpoint.
 
-**Publisher setup:** The repository owner must first create the public `ghost00-Ricgames/black-flag-npc-generator` repository. Upload this source tree to the `main` branch, ensure GitHub Actions are enabled, then push `module.json` to `main` **after all other files** (or commit everything together). GitHub Actions will test, create the `v0.2.2` beta tag, and attach the install ZIP and `module.json` to the pre-release. See [PUBLISHING.md](PUBLISHING.md).
+**Maintainer:** Release automation runs when `module.json` changes on `main`; see [PUBLISHING.md](PUBLISHING.md) and [COMPATIBILITY.md](COMPATIBILITY.md) for the v14.371 audit.
 
 ## ChatGPT background prompts (optional)
 
@@ -107,6 +107,9 @@ Please open a [GitHub issue](https://github.com/ghost00-Ricgames/black-flag-npc-
 
 ## Development
 
+Compatibility target: Foundry **14.371** and Black Flag **3.0.079**. The 14.371 release changes were audited; live Foundry smoke testing is still recommended. See [COMPATIBILITY.md](COMPATIBILITY.md).
+
+
 `npm test` and `npm run check` require Node 20+ but no external dependencies. The code uses the v14 `ApplicationV2` framework and DOM rendering, avoiding legacy AppV1.
 
 ## License
@@ -114,6 +117,6 @@ Please open a [GitHub issue](https://github.com/ghost00-Ricgames/black-flag-npc-
 Code and original sample tables: MIT, see `LICENSE`. No Kobold Press text or art has been included in this repository. Tales of the Valiant, Black Flag, and Kobold Press are trademarks of Open Design LLC. This module is an independent fan tool and is not affiliated with or endorsed by Kobold Press.
 
 
-### Compact beta interface (0.2.2)
+### Compact beta interface (introduced in 0.2.2)
 
 The compact workshop places Reroll and Lock in each field's heading. Social options, Table packs, and ChatGPT Background are expandable sections and start collapsed. Open a section by clicking its heading; its state is preserved when rerolling or changing generator options. The original Quick, Full, and Custom modes remain available.
